@@ -6,17 +6,28 @@ static void swapInt(int *a, int *b){
   *b = tmp;
 }
 
-static int partition(int arr[], int left, int right){
-  /*
-   * TODO: complete la partición de quicksort.
-   * Sugerencia mínima:
-   * 1. Use arr[right] como pivote.
-   * 2. Mantenga a la izquierda los elementos <= pivote.
-   * 3. Devuelva la posición final del pivote.
-   */
-  (void)arr;
-  (void)left;
-  return right;
+static int partition(int arr[], int left, int right) {
+  int pivot = arr[right];
+
+  // Index 'i' separa los <= al pivot
+	int i = left - 1;	
+
+	for(int j = left; j < right; j++) {
+    // Si es menor
+		if(arr[j] < pivot) {
+      i++;
+      // Lo coloca en su posicion
+      swapInt(&arr[j], &arr[i]);
+    }
+	}
+
+  // Index 'i' separa los menores o iguales a pivot
+  // Deja en su lugar al pivot
+  i++;
+  swapInt(&arr[i], &arr[right]);
+
+  // Retorna posicion pivot
+  return i;
 }
 
 static void quickSortRange(int arr[], int left, int right){
