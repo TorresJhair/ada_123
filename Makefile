@@ -12,6 +12,7 @@ experiment: $(OBJ)
 
 run: experiment
 	bash scripts/runExperiment.sh
+	bash scripts/plot.sh
 
 test: experiment
 	@echo "algorithm,inputType,n,seed,timeSeconds,sorted"
@@ -22,6 +23,6 @@ test: experiment
 
 clean:
 	rm -f experiment $(OBJ)
-	rm -f results/*.csv results/*.png
+	rm -f results/*.csv results/*.png results/*.dat
 
 .PHONY: all run test clean
