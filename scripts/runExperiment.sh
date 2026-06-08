@@ -12,8 +12,8 @@ seeds=(101 102 103 104 105)
 for inputType in "${inputTypes[@]}"; do
   for n in "${sizes[@]}"; do
     for seed in "${seeds[@]}"; do
-      ./experiment quick "$inputType" "$n" "$seed" >> "$out" || true
-      ./experiment merge "$inputType" "$n" "$seed" >> "$out"
+      timeout 30 ./experiment quick "$inputType" "$n" "$seed" >> "$out" || true
+      timeout 30 ./experiment merge "$inputType" "$n" "$seed" >> "$out" || true
     done
   done
 done
